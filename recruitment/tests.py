@@ -5,6 +5,8 @@ from pathlib import Path
 from django.contrib.auth.models import Group, User
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.core.management import call_command
+from django.core.signals import request_finished
+from django.db import close_old_connections
 from django.test import TestCase, override_settings
 from django.urls import reverse
 
@@ -78,7 +80,10 @@ class UploadTests(AppTest):
         response = self.client.get(reverse("resume", args=[person.pk]))
         self.assertIn("attachment", response["Content-Disposition"])
         self.assertEqual(b"".join(response.streaming_content), RESUME)
+        # Closing a response also closes the database connection, which this test still needs
+        request_finished.disconnect(close_old_connections)
         response.close()
+        request_finished.connect(close_old_connections)
         self.client.post(reverse("candidate_delete", args=[person.pk]))
         self.assertFalse(Candidate.objects.exists())
         self.assertEqual([p for p in self.media.rglob("*") if p.is_file()], [])
