@@ -1,0 +1,427 @@
+{
+  "roles": {
+    "HR Manager": {
+      "skills": [
+        "recruitment",
+        "employee relations",
+        "performance management",
+        "talent development",
+        "compensation",
+        "benefits",
+        "labor laws",
+        "organizational development",
+        "training",
+        "workforce planning",
+        "employee engagement",
+        "conflict resolution",
+        "hr policies"
+      ],
+      "questions": [
+        "How do you approach employee conflict resolution?",
+        "What strategies do you use for talent acquisition and retention?",
+        "How do you ensure fair and effective performance evaluations?",
+        "What's your experience with developing HR policies?",
+        "How do you handle sensitive employee relations issues?"
+      ]
+    },
+    "Software Engineer": {
+      "skills": [
+        "programming",
+        "software development",
+        "algorithms",
+        "data structures",
+        "testing",
+        "debugging",
+        "version control",
+        "architecture",
+        "java",
+        "c++",
+        "c#",
+        "go",
+        "rust",
+        "python",
+        "rest api",
+        "microservices",
+        "git",
+        "sql",
+        "linux",
+        "unit testing"
+      ],
+      "questions": [
+        "How do you approach solving complex technical problems?",
+        "What is your experience with code review and collaboration?",
+        "How do you ensure code quality and maintainability?",
+        "What development methodologies have you worked with?",
+        "How do you keep up with new technologies?"
+      ]
+    },
+    "Data Scientist": {
+      "skills": [
+        "machine learning",
+        "statistics",
+        "data analysis",
+        "python",
+        "modeling",
+        "visualization",
+        "big data",
+        "algorithms",
+        "pandas",
+        "numpy",
+        "scikit-learn",
+        "r",
+        "sql",
+        "jupyter",
+        "tableau",
+        "power bi",
+        "data mining"
+      ],
+      "questions": [
+        "How do you approach a new data science project?",
+        "What methods do you use for feature selection?",
+        "How do you handle imbalanced datasets?",
+        "What metrics do you use to evaluate models?",
+        "How do you communicate findings to non-technical stakeholders?"
+      ]
+    },
+    "Product Manager": {
+      "skills": [
+        "product strategy",
+        "user experience",
+        "market analysis",
+        "roadmap planning",
+        "stakeholder management",
+        "agile",
+        "scrum",
+        "jira",
+        "product roadmap",
+        "a/b testing",
+        "user stories"
+      ],
+      "questions": [
+        "How do you prioritize product features?",
+        "How do you gather and incorporate user feedback?",
+        "What metrics do you use to measure product success?",
+        "How do you handle conflicts between stakeholders?",
+        "What is your approach to product strategy?"
+      ]
+    },
+    "DevOps Engineer": {
+      "skills": [
+        "ci/cd",
+        "cloud platforms",
+        "automation",
+        "infrastructure",
+        "containerization",
+        "monitoring",
+        "security",
+        "docker",
+        "kubernetes",
+        "terraform",
+        "ansible",
+        "jenkins",
+        "aws",
+        "azure",
+        "gcp",
+        "linux",
+        "prometheus",
+        "grafana"
+      ],
+      "questions": [
+        "How do you approach infrastructure automation?",
+        "What monitoring strategies do you implement?",
+        "How do you handle system scaling?",
+        "What security practices do you follow?",
+        "How do you manage CI/CD pipelines?"
+      ]
+    },
+    "UX Designer": {
+      "skills": [
+        "user research",
+        "wireframing",
+        "prototyping",
+        "usability testing",
+        "interaction design",
+        "visual design",
+        "figma",
+        "sketch",
+        "adobe xd",
+        "design systems",
+        "accessibility",
+        "user flows"
+      ],
+      "questions": [
+        "How do you approach user research?",
+        "What is your design process?",
+        "How do you validate design decisions?",
+        "How do you handle accessibility requirements?",
+        "How do you incorporate user feedback?"
+      ]
+    },
+    "Business Analyst": {
+      "skills": [
+        "requirements gathering",
+        "process analysis",
+        "documentation",
+        "stakeholder management",
+        "data analysis",
+        "excel",
+        "sql",
+        "power bi",
+        "process mapping"
+      ],
+      "questions": [
+        "How do you gather business requirements?",
+        "How do you handle stakeholder conflicts?",
+        "What tools do you use for analysis?",
+        "How do you validate requirements?",
+        "How do you measure project success?"
+      ]
+    },
+    "Assistant Manager": {
+      "skills": [
+        "team coordination",
+        "reporting",
+        "process improvement",
+        "leadership",
+        "resource allocation",
+        "problem solving",
+        "communication"
+      ],
+      "questions": [
+        "How do you support your manager in daily operations?",
+        "Describe a time you resolved a team conflict as an assistant manager.",
+        "How do you prioritize tasks when managing multiple responsibilities?",
+        "What strategies do you use to motivate your team?",
+        "How do you handle reporting and feedback to upper management?"
+      ]
+    },
+    "Sales Faculty": {
+      "skills": [
+        "sales strategy",
+        "client relationship",
+        "negotiation",
+        "lead generation",
+        "presentation",
+        "target achievement",
+        "product knowledge"
+      ],
+      "questions": [
+        "How do you approach building relationships with new clients?",
+        "Describe your process for meeting or exceeding sales targets.",
+        "What sales techniques have you found most effective?",
+        "How do you handle rejection or difficult customers?",
+        "How do you stay updated on product knowledge and market trends?"
+      ]
+    },
+    "Marketing Manager": {
+      "skills": [
+        "campaign management",
+        "market research",
+        "branding",
+        "digital marketing",
+        "content strategy",
+        "analytics",
+        "budgeting"
+      ],
+      "questions": [
+        "How do you measure the success of a marketing campaign?",
+        "Describe a time you repositioned a brand or product.",
+        "What digital marketing tools do you use most?",
+        "How do you allocate budget across channels?",
+        "How do you keep up with changing marketing trends?"
+      ]
+    },
+    "Financial Analyst": {
+      "skills": [
+        "financial modeling",
+        "forecasting",
+        "data analysis",
+        "budgeting",
+        "reporting",
+        "risk assessment",
+        "excel"
+      ],
+      "questions": [
+        "How do you approach financial forecasting and modeling?",
+        "Describe a time you identified a financial risk and how you addressed it.",
+        "What tools do you use for financial analysis?",
+        "How do you ensure accuracy in your reports?",
+        "How do you communicate complex financial data to non-financial stakeholders?"
+      ]
+    },
+    "Operations Manager": {
+      "skills": [
+        "process optimization",
+        "supply chain",
+        "inventory management",
+        "team leadership",
+        "quality control",
+        "cost reduction",
+        "logistics"
+      ],
+      "questions": [
+        "How do you identify and implement process improvements?",
+        "Describe your experience with supply chain management.",
+        "How do you handle operational challenges and bottlenecks?",
+        "What metrics do you use to measure operational efficiency?",
+        "How do you ensure quality and compliance in operations?"
+      ]
+    },
+    "IT Support": {
+      "skills": [
+        "troubleshooting",
+        "customer support",
+        "networking",
+        "hardware",
+        "software installation",
+        "ticketing systems",
+        "security awareness"
+      ],
+      "questions": [
+        "How do you prioritize and resolve multiple support tickets?",
+        "Describe a challenging technical issue you resolved.",
+        "How do you communicate technical information to non-technical users?",
+        "What steps do you take to ensure system security?",
+        "How do you stay updated with new IT tools and technologies?"
+      ]
+    },
+    "Customer Service Manager": {
+      "skills": [
+        "customer satisfaction",
+        "team management",
+        "complaint resolution",
+        "service quality",
+        "training",
+        "performance metrics",
+        "crm systems"
+      ],
+      "questions": [
+        "How do you handle escalated customer complaints?",
+        "Describe your approach to training and developing your team.",
+        "What metrics do you use to measure customer service performance?",
+        "How do you ensure consistent service quality?",
+        "How do you motivate your team to deliver excellent service?"
+      ]
+    },
+    "Software Tester": {
+      "skills": [
+        "test cases",
+        "selenium",
+        "pytest",
+        "regression testing",
+        "jmeter",
+        "postman",
+        "bug tracking",
+        "test automation",
+        "cypress",
+        "manual testing"
+      ],
+      "questions": [
+        "How do you design effective test cases?",
+        "What is your approach to regression testing?",
+        "How do you prioritize bugs?",
+        "Describe your experience with automation tools like Selenium or PyTest.",
+        "How do you ensure test coverage and quality?"
+      ]
+    },
+    "Full Stack Developer": {
+      "skills": [
+        "react",
+        "node.js",
+        "express",
+        "mongodb",
+        "postgresql",
+        "mysql",
+        "rest api",
+        "javascript",
+        "typescript",
+        "html",
+        "css",
+        "django",
+        "next.js",
+        "full stack"
+      ],
+      "questions": [
+        "How do you balance frontend and backend responsibilities?",
+        "Describe a full stack project you built end-to-end.",
+        "How do you design RESTful APIs?",
+        "What is your approach to database integration?",
+        "How do you ensure code quality across the stack?"
+      ]
+    },
+    "AI/ML Expert": {
+      "skills": [
+        "machine learning",
+        "deep learning",
+        "tensorflow",
+        "pytorch",
+        "nlp",
+        "computer vision",
+        "transformers",
+        "llm",
+        "rag",
+        "neural networks",
+        "scikit-learn",
+        "langchain"
+      ],
+      "questions": [
+        "How do you select the right ML model for a problem?",
+        "Describe your experience with deep learning frameworks.",
+        "How do you handle model deployment at scale?",
+        "What are the challenges in NLP projects?",
+        "How do you keep up with advances in AI/ML?"
+      ]
+    },
+    "Frontend Developer": {
+      "skills": [
+        "html",
+        "css",
+        "javascript",
+        "typescript",
+        "react",
+        "angular",
+        "vue",
+        "responsive design",
+        "tailwind",
+        "accessibility",
+        "redux",
+        "next.js"
+      ],
+      "questions": [
+        "How do you ensure responsive design in your projects?",
+        "What is your experience with JavaScript frameworks like React or Angular?",
+        "How do you optimize web performance?",
+        "Describe your process for cross-browser compatibility.",
+        "How do you handle accessibility in UI/UX design?",
+        "What are the key differences between CSS Grid and Flexbox?",
+        "How do you manage state in large front-end applications?",
+        "Describe a challenging UI/UX problem you solved.",
+        "How do you structure your HTML for SEO?",
+        "What tools do you use for front-end testing?"
+      ]
+    }
+  },
+  "general": {
+    "skills": [
+      "What key technical skills do you bring to this position?",
+      "How do you keep your skills up to date?",
+      "Which of your skills are you most proud of and why?",
+      "How do you learn new technologies?",
+      "What's your approach to skill development?"
+    ],
+    "projects": [
+      "Can you describe a significant project you've worked on?",
+      "What was the most challenging project you've handled?",
+      "How do you approach project planning and execution?",
+      "How do you handle project risks and setbacks?",
+      "What project management methodologies do you prefer?"
+    ],
+    "achievements": [
+      "What do you consider your biggest professional achievement?",
+      "How do you measure success in your work?",
+      "What impact have you had in your previous roles?",
+      "How have you contributed to team success?",
+      "What are you most proud of in your career?"
+    ]
+  }
+}

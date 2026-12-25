@@ -1,0 +1,7 @@
+<div class="flex items-center">
+    <div class="flex-shrink-0 h-8 w-8 rounded-full bg-darkgreen-600 flex items-center justify-center" aria-hidden="true"><span class="text-xs font-medium text-white">{{ person.initials }}</span></div>
+    <div class="ml-4">
+        <a href="{% url 'candidate' person.pk %}" class="text-sm font-medium text-white hover:underline">{{ person.name }}</a>
+        <div class="text-xs text-gray-400">{{ person.position|default:person.role }}</div>
+    </div>
+</div>

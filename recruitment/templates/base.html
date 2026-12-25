@@ -1,0 +1,98 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{% endblock %} - AI Recruiter</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { theme: { extend: { colors: {
+            darkblue: { 900: '#0A1929', 800: '#0F2942', 700: '#173A5E', 600: '#1E4976' },
+            darkgreen: { 600: '#0D5F4C', 500: '#0E6655', 400: '#117A63' }
+        } } } }
+    </script>
+    <link rel="stylesheet" href="{% static 'recruitment/style.css' %}">
+</head>
+<body class="bg-darkblue-900 text-gray-200 min-h-screen">
+    <div class="flex flex-col md:flex-row md:h-screen">
+        <div class="md:w-64 flex-shrink-0 bg-darkblue-800 border-r border-darkblue-700 flex flex-col">
+            <div class="p-5 border-b border-darkblue-700">
+                <div class="flex items-center space-x-3">
+                    <svg aria-hidden="true" class="w-8 h-8 text-darkgreen-500" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M6.672 1.911a1 1 0 10-1.932.518l.259.966a1 1 0 001.932-.518l-.26-.966zM2.429 4.74a1 1 0 10-.517 1.932l.966.259a1 1 0 00.517-1.932l-.966-.26zm8.814-.569a1 1 0 00-1.415-1.414l-.707.707a1 1 0 101.415 1.415l.707-.708zm-7.071 7.072l.707-.707A1 1 0 003.465 9.12l-.708.707a1 1 0 001.415 1.415zm3.2-5.171a1 1 0 00-1.3 1.3l4 10a1 1 0 001.823.075l1.38-2.759 3.018 3.02a1 1 0 001.414-1.415l-3.019-3.02 2.76-1.379a1 1 0 00-.076-1.822l-10-4z" clip-rule="evenodd"></path>
+                    </svg>
+                    <span class="text-xl font-semibold text-white">AI Recruiter</span>
+                </div>
+            </div>
+            <nav class="flex-1 pt-5 pb-4 overflow-y-auto" aria-label="Main">
+                <ul class="space-y-1 px-2">
+                    {% if can_recruit %}<li>
+                        <a href="{% url 'upload' %}" {% if active == 'upload' %}aria-current="page"{% endif %} class="sidebar-item {% if active == 'upload' %}active text-gray-100{% else %}text-gray-300{% endif %} flex items-center px-4 py-3 rounded-md">
+                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+                            <span>Upload Resume</span>
+                        </a>
+                    </li>{% endif %}
+                    <li>
+                        <a href="{% url 'candidates' %}" {% if active == 'candidates' %}aria-current="page"{% endif %} class="sidebar-item {% if active == 'candidates' %}active text-gray-100{% else %}text-gray-300{% endif %} flex items-center px-4 py-3 rounded-md">
+                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path></svg>
+                            <span>Filter Resumes</span>
+                        </a>
+                    </li>
+                    {% if can_recruit %}<li>
+                        <a href="{% url 'generate' %}" {% if active == 'generate' %}aria-current="page"{% endif %} class="sidebar-item {% if active == 'generate' %}active text-gray-100{% else %}text-gray-300{% endif %} flex items-center px-4 py-3 rounded-md">
+                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <span>Generate Qs</span>
+                        </a>
+                    </li>{% endif %}
+                    <li>
+                        <a href="{% url 'interviews' %}" {% if active == 'interviews' %}aria-current="page"{% endif %} class="sidebar-item {% if active == 'interviews' %}active text-gray-100{% else %}text-gray-300{% endif %} flex items-center px-4 py-3 rounded-md">
+                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path></svg>
+                            <span>Interviews</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'reports' %}" {% if active == 'reports' %}aria-current="page"{% endif %} class="sidebar-item {% if active == 'reports' %}active text-gray-100{% else %}text-gray-300{% endif %} flex items-center px-4 py-3 rounded-md">
+                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                            <span>Reports</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'positions' %}" {% if active == 'positions' %}aria-current="page"{% endif %} class="sidebar-item {% if active == 'positions' %}active text-gray-100{% else %}text-gray-300{% endif %} flex items-center px-4 py-3 rounded-md">
+                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                            <span>Positions</span>
+                        </a>
+                    </li>
+                    {% if is_admin %}<li>
+                        <a href="{% url 'users' %}" {% if active == 'users' %}aria-current="page"{% endif %} class="sidebar-item {% if active == 'users' %}active text-gray-100{% else %}text-gray-300{% endif %} flex items-center px-4 py-3 rounded-md">
+                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                            <span>Users</span>
+                        </a>
+                    </li>{% endif %}
+                </ul>
+            </nav>
+            <div class="p-4 border-t border-darkblue-700 flex items-center justify-between">
+                <div class="min-w-0">
+                    <p class="text-sm font-medium text-white truncate">{{ user.get_full_name|default:user.username }}</p>
+                    <p class="text-xs text-gray-400">{{ role|default:"No role" }}</p>
+                </div>
+                <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="text-sm text-gray-400 hover:text-white">Sign out</button></form>
+            </div>
+        </div>
+        <div class="flex-1 overflow-auto">
+            <header class="bg-darkblue-800 shadow-md">
+                <div class="px-6 py-4 flex items-center justify-between">
+                    <h1 class="text-xl font-semibold text-white">{% block heading %}{% endblock %}</h1>
+                    {% block actions %}{% endblock %}
+                </div>
+            </header>
+            <main class="p-6">
+                {% for message in messages %}
+                <p role="status" class="mb-4 px-4 py-3 rounded-md text-sm {% if message.tags == 'error' %}bg-red-900 text-red-200{% else %}bg-green-900 text-green-300{% endif %}">{{ message }}</p>
+                {% endfor %}
+                {% block content %}{% endblock %}
+            </main>
+        </div>
+    </div>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,1 @@
+<span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full {% if person.status == 'rejected' %}bg-red-900 text-red-200{% elif person.status == 'hired' %}bg-green-900 text-green-300{% else %}bg-darkblue-600 text-gray-200{% endif %}">{{ person.get_status_display }}</span>

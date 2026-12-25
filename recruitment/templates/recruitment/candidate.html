@@ -1,0 +1,42 @@
+{% extends "base.html" %}{% load recruiting %}
+{% block title %}{{ person.name }}{% endblock %}
+{% block heading %}{{ person.name }}{% endblock %}
+{% block actions %}
+<div class="flex gap-3">
+    <a href="{% url 'resume' person.pk %}" class="btn-secondary px-4 py-2 rounded-md text-white text-sm">Download Resume</a>
+    {% if person.questions.exists %}<a href="{% url 'interview' person.pk %}" class="btn-primary px-4 py-2 rounded-md text-white text-sm">Interview</a>
+    {% elif can_recruit %}<a href="{% url 'generate' %}?candidate={{ person.pk }}" class="btn-primary px-4 py-2 rounded-md text-white text-sm">Generate Questions</a>{% endif %}
+</div>
+{% endblock %}
+{% block content %}
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <div class="lg:col-span-2 space-y-6">
+        <section class="bg-darkblue-800 rounded-lg shadow-lg p-6">
+            <h2 class="text-lg font-medium text-white mb-4">Skills{% if person.score is not None %} • {{ person.score }}% match for {{ person.position }}{% endif %}</h2>
+            <div class="flex flex-wrap gap-2">{% for s in person.skills %}<span class="px-2.5 py-1 rounded-full text-xs {% if s in required %}bg-darkgreen-600{% else %}bg-darkblue-600{% endif %} text-white">{{ s|skill }}</span>{% empty %}<span class="text-sm text-gray-400">No known skills found.</span>{% endfor %}</div>
+            {% if missing %}<p class="text-sm text-gray-300 mt-4">Not on the resume: {% for s in missing %}{{ s|skill }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+        </section>
+        <section class="bg-darkblue-800 rounded-lg shadow-lg p-6">
+            <h2 class="text-lg font-medium text-white mb-4">Resume Text</h2>
+            <pre class="whitespace-pre-wrap font-sans text-sm text-gray-300 max-h-96 overflow-auto" tabindex="0">{{ person.text }}</pre>
+        </section>
+    </div>
+    <section class="bg-darkblue-800 rounded-lg shadow-lg p-6 self-start">
+        <h2 class="text-lg font-medium text-white mb-4">Details</h2>
+        {% if form %}
+        <form method="post" class="space-y-4">{% csrf_token %}
+            {% for field in form %}{% include "recruitment/_field.html" %}{% endfor %}
+            <button class="btn-primary w-full px-4 py-2 rounded-md text-white font-medium">Save</button>
+        </form>
+        <form method="post" action="{% url 'candidate_delete' person.pk %}" class="mt-4" onsubmit="return confirm('Delete this candidate, their resume and interview notes? This cannot be undone.')">{% csrf_token %}<button class="w-full px-4 py-2 rounded-md text-red-300 hover:text-red-200 text-sm">Delete candidate</button></form>
+        {% else %}
+        <dl class="text-sm space-y-2">
+            <dt class="text-gray-400">Email</dt><dd>{{ person.email|default:"-" }}</dd>
+            <dt class="text-gray-400">Phone</dt><dd>{{ person.phone|default:"-" }}</dd>
+            <dt class="text-gray-400">Experience</dt><dd>{{ person.years|floatformat }} year{{ person.years|pluralize }}</dd>
+            <dt class="text-gray-400">Status</dt><dd>{{ person.get_status_display }}</dd>
+        </dl>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

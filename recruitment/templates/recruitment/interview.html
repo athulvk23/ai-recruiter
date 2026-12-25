@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Interview: {{ person.name }}{% endblock %}
+{% block heading %}Interview: {{ person.name }}{% endblock %}
+{% block actions %}<span class="text-sm text-gray-300">{% if average %}Average {{ average|floatformat:1 }} / 5{% else %}Not rated yet{% endif %}</span>{% endblock %}
+{% block content %}
+<form method="post" class="space-y-4 max-w-4xl">
+    {% csrf_token %}{{ formset.management_form }}
+    {% for form in formset %}
+    {% ifchanged form.instance.category %}<h2 class="text-lg font-medium text-white pt-2">{{ form.instance.get_category_display }}</h2>{% endifchanged %}
+    <fieldset class="bg-darkblue-800 rounded-lg shadow-lg p-6">
+        <legend class="sr-only">Question {{ forloop.counter }}</legend>
+        {{ form.id }}
+        <p class="text-white mb-3">{{ form.instance.text }}</p>
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+            <div>{% include "recruitment/_field.html" with field=form.rating %}</div>
+            <div class="sm:col-span-3">{% include "recruitment/_field.html" with field=form.notes %}</div>
+        </div>
+    </fieldset>
+    {% empty %}<p class="bg-darkblue-800 rounded-lg shadow-lg p-6 text-gray-300">There are no questions for this candidate yet.</p>{% endfor %}
+    {% if formset.forms %}<button class="btn-primary px-6 py-2 rounded-md text-white font-medium">Save Interview</button>{% endif %}
+</form>
+{% endblock %}

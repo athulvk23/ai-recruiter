@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block heading %}{{ title }}{% endblock %}
+{% block content %}
+<form method="post" class="bg-darkblue-800 rounded-lg shadow-lg p-6 max-w-xl space-y-4">
+    {% csrf_token %}
+    {% for error in form.non_field_errors %}<p role="alert" class="px-4 py-3 rounded-md text-sm bg-red-900 text-red-200">{{ error }}</p>{% endfor %}
+    {% for field in form %}{% include "recruitment/_field.html" %}{% endfor %}
+    <div class="flex gap-3"><button class="btn-primary px-6 py-2 rounded-md text-white font-medium">Save</button><a href="{% url back %}" class="btn-secondary px-6 py-2 rounded-md text-white">Cancel</a></div>
+</form>
+{% endblock %}

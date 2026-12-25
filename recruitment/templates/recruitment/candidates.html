@@ -1,0 +1,35 @@
+{% extends "base.html" %}{% load recruiting %}
+{% block title %}Filter Resumes{% endblock %}
+{% block heading %}Filter Resumes{% endblock %}
+{% block content %}
+<div class="grid grid-cols-1 xl:grid-cols-4 gap-6">
+    <form method="get" class="bg-darkblue-800 rounded-lg shadow-lg p-6 space-y-4 self-start">
+        <div class="flex justify-between"><h2 class="text-lg font-medium text-white">Filters</h2><a href="{% url 'candidates' %}" class="text-sm text-gray-300 hover:text-white">Reset All</a></div>
+        {% for field in form %}{% include "recruitment/_field.html" %}{% endfor %}
+        <button class="btn-primary w-full px-4 py-2 rounded-md text-white font-medium">Apply Filters</button>
+    </form>
+    <div class="xl:col-span-3 space-y-4">
+        <h2 class="text-lg font-medium text-white">{{ page.paginator.count }} Candidate{{ page.paginator.count|pluralize }} Found</h2>
+        {% for person in page %}
+        <article class="bg-darkblue-800 rounded-lg shadow-lg p-6">
+            <div class="flex flex-wrap justify-between gap-4">
+                {% include "recruitment/_person.html" %}
+                <div class="flex items-center gap-3">
+                    {% include "recruitment/_status.html" %}
+                    <span class="text-sm font-semibold text-white">{% if person.score is None %}No position{% else %}{{ person.score }}% Match{% endif %}</span>
+                </div>
+            </div>
+            <p class="text-sm text-gray-400 mt-3">{% if person.years %}{{ person.years|floatformat }} year{{ person.years|pluralize }} experience{% else %}Experience not stated{% endif %} • Added {{ person.created|date:"j M Y" }}</p>
+            <div class="flex flex-wrap gap-2 mt-3">{% for s in person.skills|slice:":8" %}<span class="px-2.5 py-1 rounded-full text-xs bg-darkgreen-600 text-white">{{ s|skill }}</span>{% endfor %}</div>
+        </article>
+        {% empty %}<p class="bg-darkblue-800 rounded-lg shadow-lg p-6 text-gray-300">No candidates match. Try fewer filters.</p>{% endfor %}
+        {% if page.has_other_pages %}
+        <nav class="flex justify-between items-center text-sm" aria-label="Pages">
+            {% if page.has_previous %}<a class="btn-secondary px-4 py-2 rounded-md text-white" href="?{{ query }}&amp;page={{ page.previous_page_number }}">Previous</a>{% else %}<span></span>{% endif %}
+            <span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+            {% if page.has_next %}<a class="btn-secondary px-4 py-2 rounded-md text-white" href="?{{ query }}&amp;page={{ page.next_page_number }}">Next</a>{% else %}<span></span>{% endif %}
+        </nav>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

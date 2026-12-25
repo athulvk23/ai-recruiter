@@ -1,0 +1,38 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sign in - AI Recruiter</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { theme: { extend: { colors: {
+            darkblue: { 900: '#0A1929', 800: '#0F2942', 700: '#173A5E', 600: '#1E4976' },
+            darkgreen: { 600: '#0D5F4C', 500: '#0E6655', 400: '#117A63' }
+        } } } }
+    </script>
+    <link rel="stylesheet" href="{% static 'recruitment/style.css' %}">
+</head>
+<body class="bg-darkblue-900 text-gray-200 min-h-screen flex items-center justify-center p-6">
+    <main class="w-full max-w-sm bg-darkblue-800 rounded-lg shadow-lg p-6">
+        <div class="flex items-center space-x-3 mb-6">
+            <svg aria-hidden="true" class="w-8 h-8 text-darkgreen-500" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M6.672 1.911a1 1 0 10-1.932.518l.259.966a1 1 0 001.932-.518l-.26-.966zM2.429 4.74a1 1 0 10-.517 1.932l.966.259a1 1 0 00.517-1.932l-.966-.26zm8.814-.569a1 1 0 00-1.415-1.414l-.707.707a1 1 0 101.415 1.415l.707-.708zm-7.071 7.072l.707-.707A1 1 0 003.465 9.12l-.708.707a1 1 0 001.415 1.415zm3.2-5.171a1 1 0 00-1.3 1.3l4 10a1 1 0 001.823.075l1.38-2.759 3.018 3.02a1 1 0 001.414-1.415l-3.019-3.02 2.76-1.379a1 1 0 00-.076-1.822l-10-4z" clip-rule="evenodd"></path>
+                    </svg>
+            <h1 class="text-xl font-semibold text-white">AI Recruiter</h1>
+        </div>
+        {% if form.errors %}<p role="alert" class="mb-4 px-4 py-3 rounded-md text-sm bg-red-900 text-red-200">Wrong username or password.</p>{% endif %}
+        <form method="post" class="space-y-4">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ next }}">
+            {% for field in form %}
+            <div>
+                <label for="{{ field.id_for_label }}" class="block text-sm font-medium text-gray-200 mb-1">{{ field.label }}</label>
+                {{ field }}
+            </div>
+            {% endfor %}
+            <button class="btn-primary w-full px-4 py-2 rounded-md text-white font-medium">Sign in</button>
+        </form>
+    </main>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Generate Questions{% endblock %}
+{% block heading %}Generate Interview Questions{% endblock %}
+{% block content %}
+<form method="post" class="bg-darkblue-800 rounded-lg shadow-lg p-6 max-w-xl space-y-4">
+    {% csrf_token %}
+    <p class="text-sm text-gray-300">Questions come from the candidate's resume and the skills their position needs. Generating again replaces questions that have no rating or notes.</p>
+    {% for field in form %}{% include "recruitment/_field.html" %}{% endfor %}
+    <button class="btn-primary px-6 py-2 rounded-md text-white font-medium">Generate Questions</button>
+</form>
+{% endblock %}

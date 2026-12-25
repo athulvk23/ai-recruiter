@@ -1,0 +1,10 @@
+<div>
+    {% if field.widget_type == "checkbox" %}
+    <label class="flex items-center gap-2 text-sm font-medium text-gray-200">{{ field }} {{ field.label }}</label>
+    {% else %}
+    <label for="{{ field.id_for_label }}" class="block text-sm font-medium text-gray-200 mb-1">{{ field.label }}</label>
+    {{ field }}
+    {% endif %}
+    {% if field.help_text %}<p class="text-xs text-gray-400 mt-1">{{ field.help_text }}</p>{% endif %}
+    {% for error in field.errors %}<p role="alert" class="text-sm text-red-300 mt-1">{{ error }}</p>{% endfor %}
+</div>

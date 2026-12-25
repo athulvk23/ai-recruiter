@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Interviews{% endblock %}
+{% block heading %}Interviews{% endblock %}
+{% block content %}
+<div class="bg-darkblue-800 rounded-lg shadow-lg p-6 overflow-x-auto">
+    <table class="min-w-full divide-y divide-darkblue-700">
+        <thead><tr><th class="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider" scope="col">Name</th><th class="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider" scope="col">Rated</th><th class="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider" scope="col">Average</th><th class="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider" scope="col">Status</th><th class="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider" scope="col"><span class="sr-only">Open</span></th></tr></thead>
+        <tbody class="divide-y divide-darkblue-700">
+            {% for person in people %}
+            <tr>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-300">{% include "recruitment/_person.html" %}</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-300">{{ person.rated }} of {{ person.total }}</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-300">{% if person.average %}{{ person.average|floatformat:1 }} / 5{% else %}-{% endif %}</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-300">{% include "recruitment/_status.html" %}</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-300"><a class="text-white hover:underline" href="{% url 'interview' person.pk %}" aria-label="Open interview with {{ person.name }}">{% if person.rated %}Continue{% else %}Start{% endif %}</a></td>
+            </tr>
+            {% empty %}<tr><td colspan="5" class="px-6 py-4 whitespace-nowrap text-sm text-gray-300">No interviews yet. Generate questions for a candidate first.</td></tr>{% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
